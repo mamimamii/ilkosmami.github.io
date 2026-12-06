@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutlu Noeller Sevgilim ❤️</title>
+    <style>
+        @import url('https://googleapis.com');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a0608 0%, #3d0c11 50%, #0f291e 100%);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Kar Tanesi Efekti */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: #fff;
+            user-select: none;
+            z-index: 1000;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh);
+            }
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            padding: 35px 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 3rem;
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #f8d7da;
+            margin-bottom: 30px;
+        }
+
+        /* Geri Sayım Kutusu */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .time-box {
+            background: rgba(212, 36, 38, 0.7);
+            border: 1px solid #ffd700;
+            padding: 12px 15px;
+            border-radius: 12px;
+            min-width: 75px;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ffd700;
+        }
+
+        .time-box small {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        /* Fotoğraf Alanı */
+        .photo-frame {
+            margin: 30px auto;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            border: 4px solid #ffd700;
+            overflow: hidden;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Mektup Alanı */
+        .letter {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            line-height: 1.7;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            border-left: 3px solid #ffd700;
+            text-align: left;
+        }
+
+        /* Sürpriz Butonu */
+        .gift-btn {
+            background: linear-gradient(45deg, #d42426, #ff4b4b);
+            color: #fff;
+            border: 2px solid #ffd700;
+            padding: 14px 28px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(212, 36, 38, 0.4);
+        }
+
+        .gift-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+        }
+
+        .hidden-message {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(255, 215, 0, 0.15);
+            border: 1px dashed #ffd700;
+            border-radius: 15px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Mutlu Noeller Sevgilim! 🎄</h1>
+        <p class="subtitle">Seninle geçireceğim her yeni yıl, hayatımın en güzel hediyesi.</p>
+
+        <!-- Yeni Yıla Geri Sayım -->
+        <div class="countdown" id="countdown">
+            <div class="time-box"><span id="days">00</span><small>Gün</small></div>
+            <div class="time-box"><span id="hours">00</span><small>Saat</small></div>
+            <div class="time-box"><span id="minutes">00</span><small>Dakika</small></div>
+            <div class="time-box"><span id="seconds">00</span><small>Saniye</small></div>
+        </div>
+
+        <!-- Ortak Fotoğrafınız -->
+        <div class="photo-frame">
+            <!-- Kendi fotoğraf linkinizi aşağıya yapıştırın -->
+            <img src="https://unsplash.com" alt="Bizim Fotoğrafımız">
+        </div>
+
+        <!-- Romantik Mesajınız -->
+        <div class="letter">
+            <p>Canım Sevgilim,</p><br>
+            <p>Bu yılın en güzel yanı kesinlikle seninle geçirdiğim her andı. Soğuk kış günlerini gülüşünle ısıttığın için teşekkür ederim. Yeni yılda da el ele, nice güzel anılar biriktirmek dileğiyle... Seni çok seviyorum! ❤️</p>
+        </div>
+
+        <!-- Sürpriz Hediye Butonu -->
+        <button class="gift-btn" onclick="openGift()">🎁 Hediyeni Aç</button>
+
+        <div class="hidden-message" id="giftMessage">
+            <h3>✨ Yılbaşı Sürprizin ✨</h3>
+            <p style="margin-top: 10px;">Bu hafta sonu seninle en sevdiğin yerde baş başa akşam yemeğine çıkıyoruz! Hazır ol. ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        // Kar Yağışı Animasyonu
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.innerHTML = '❄';
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.animationDuration = Math.random() * 3 + 3 + 's';
+            snowflake.style.opacity = Math.random();
+            snowflake.style.fontSize = Math.random() * 15 + 10 + 'px';
+            
+            document.body.appendChild(snowflake);
+
+            setTimeout(() => {
+                snowflake.remove();
+            }, 6000);
+        }
+        setInterval(createSnowflake, 150);
+
+        // Yeni Yıl Geri Sayımı (1 Ocak 2027)
+        const targetDate = new Date("Jan 1, 2027 00:00:00").getTime();
+
+        setInterval(() => {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance > 0) {
+                document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
+                document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById("seconds").innerText = Math.floor((distance % (1000 * 60)) / 1000);
+            }
+        }, 1000);
+
+        // Hediye Butonu Fonksiyonu
+        function openGift() {
+            const msg = document.getElementById("giftMessage");
+            msg.style.display = "block";
+        }
+    </script>
+</body>
+</html>
